@@ -1,0 +1,40 @@
+@media (min-width: 768px) {
+    .photo-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .modal-content {
+        margin: 10% auto;
+    }
+    .photo-detail-view {
+        flex-direction: row;
+        align-items: center;
+    }
+    .photo-detail-image {
+        width: 60%;
+        max-height: 70vh;
+    }
+    .photo-detail-info {
+        width: 40%;
+        text-align: left;
+    }
+}
+
+@media (min-width: 1024px) {
+    .photo-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .main-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-bottom: 20px; /* No need for extra footer padding */
+    }
+    .bottom-nav-bar {
+        position: static;
+        border-radius: 10px;
+        margin: 20px auto;
+        max-width: 1200px;
+    }
+    #toast-container {
+        bottom: 20px;
+    }
+}

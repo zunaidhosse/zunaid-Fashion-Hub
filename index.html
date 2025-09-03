@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Men's Style Gallery</title>
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="components.css">
+    <link rel="stylesheet" href="modals.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0D1B2A">
+    <script type="importmap">
+    {
+      "imports": {
+        "qrcode": "https://cdn.jsdelivr.net/npm/qrcode@1.5.3/+esm",
+        "canvas-confetti": "https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/+esm"
+      }
+    }
+    </script>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <div id="app-container" style="display: none;">
+        <header class="header">
+            <div class="banner-container">
+                <img src="20250823_090728.jpg" alt="Zunaiid Hossen Banner" class="banner-image">
+            </div>
+            <button id="install-btn" class="install-btn" style="display: none;">Install App</button>
+        </header>
+
+        <main class="main-content">
+            <div class="title-section">
+                <h1>Men's Style Gallery</h1>
+                <p>A Curated Collection of Modern Men's Fashion</p>
+            </div>
+            
+            <div class="search-bar-container">
+                <div class="search-bar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="search-input" placeholder="Search by style, color, setting...">
+                </div>
+            </div>
+
+            <div class="category-tabs" id="category-tabs">
+                <!-- Category tabs will be injected by JavaScript -->
+            </div>
+
+            <section class="photo-grid" id="photo-grid">
+                <!-- Photos will be injected by JavaScript -->
+            </section>
+        </main>
+
+        <footer class="bottom-nav-bar">
+            <a href="#" class="nav-item active" id="home-btn-nav">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item" id="favorites-btn-nav">
+                <svg class="favorite-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                <span>Favorites</span>
+            </a>
+            <a href="#" id="profile-btn" class="nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Profile</span>
+            </a>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div id="photo-detail-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modal-body-photo">
+                <!-- Photo details will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <div id="favorites-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Your Favorites</h2>
+            <div id="favorites-items" class="favorites-items-container">
+                <!-- Favorite items will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <div id="profile-modal" class="modal">
+        <div class="modal-content visiting-card">
+            <span class="close-btn">&times;</span>
+            <div class="profile-card-header">
+                <div class="profile-photo-container">
+                    <img src="1745517503304.jpg" alt="Profile Photo" class="profile-photo active">
+                    <img src="1745511359719.jpg" alt="Profile Photo" class="profile-photo">
+                    <img src="1754710168833.jpg" alt="Profile Photo" class="profile-photo">
+                    <img src="1754689372015.jpg" alt="Profile Photo" class="profile-photo">
+                    <img src="1754802085188.jpg" alt="Profile Photo" class="profile-photo">
+                </div>
+            </div>
+            <div class="profile-card-body">
+                <div class="profile-info">
+                    <div>
+                        <h2 class="profile-name">Zunaid Hossen</h2>
+                        <p class="profile-handle">@zunaid.creator</p>
+                    </div>
+                    <div class="profile-info-actions">
+                        <button class="hire-me-btn" id="hire-me-btn">Hire Me</button>
+                        <button class="follow-btn" id="follow-btn">Follow</button>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">52</span>
+                        <span class="stat-label">Projects</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1.2K</span>
+                        <span class="stat-label">Followers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">150</span>
+                        <span class="stat-label">Following</span>
+                    </div>
+                </div>
+
+                <div class="profile-bio">
+                    <h3>About Me</h3>
+                    <p>Creative thinker, fashion enthusiast, and content creator dedicated to showcasing modern style. Let's connect and create something amazing together!</p>
+                </div>
+
+                <div class="profile-skills">
+                    <h3>My Skills</h3>
+                    <div class="skills-container">
+                        <span class="skill-tag">Content Creation</span>
+                        <span class="skill-tag">Fashion Styling</span>
+                        <span class="skill-tag">Photography</span>
+                        <span class="skill-tag">Video Editing</span>
+                        <span class="skill-tag">Social Media</span>
+                        <span class="skill-tag">Website Design</span>
+                        <span class="skill-tag">Coding</span>
+                        <span class="skill-tag">App Development</span>
+                    </div>
+                </div>
+
+                <div class="profile-featured-projects">
+                    <h3>Featured Work</h3>
+                    <div class="projects-container">
+                        <!-- Projects will be injected by JS -->
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://wa.me/9660581991368" target="_blank" class="social-icon whatsapp" aria-label="WhatsApp"><i class='bx bxl-whatsapp'></i></a>
+                    <a href="https://youtube.com/@gnsesports?si=trWv7tFYJwtGULkZ" target="_blank" class="social-icon youtube" aria-label="YouTube"><i class='bx bxl-youtube'></i></a>
+                    <a href="https://www.facebook.com/Zunaid6472" target="_blank" class="social-icon facebook" aria-label="Facebook"><i class='bx bxl-facebook-circle'></i></a>
+                    <a href="https://www.tiktok.com/@zunaibhossenmeraj?_t=ZS-8yln16Kn3gH&_r=1" target="_blank" class="social-icon tiktok" aria-label="TikTok"><i class='bx bxl-tiktok'></i></a>
+                </div>
+            </div>
+            <div class="profile-card-footer">
+                 <div class="profile-actions">
+                    <button class="action-btn" id="share-profile-btn">
+                        <i class='bx bx-share-alt'></i><span>Share</span>
+                    </button>
+                    <button class="action-btn" id="qr-code-btn">
+                        <i class='bx bx-qr'></i><span>QR Code</span>
+                    </button>
+                    <button class="action-btn" id="save-contact-btn">
+                        <i class='bx bxs-contact'></i><span>Save Contact</span>
+                    </button>
+                </div>
+                 <div class="dark-mode-setting">
+                    <span>Dark Mode</span>
+                    <div class="dark-mode-toggle">
+                        <input type="checkbox" id="dark-mode-switch" class="dark-mode-checkbox">
+                        <label for="dark-mode-switch" class="dark-mode-label">
+                            <span class="ball"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="qr-code-modal" class="modal">
+        <div class="modal-content" style="text-align: center;">
+            <span class="close-btn">&times;</span>
+            <h2>Scan to Connect</h2>
+            <div id="qrcode-container"></div>
+            <p class="qr-info" style="margin-top: 15px; opacity: 0.8;">Scan this code to save my contact details.</p>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+:root {
+    --primary-color: #0D1B2A;
+    --secondary-color: #FFD700;
+    --accent-color: #3FA9F5;
+    --background-color: #FAFAFA;
+    --text-color: #1a1a1a;
+    --card-bg-color: #FFFFFF;
+    --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+    --footer-icon-inactive: #8e8e93;
+    --bubble-color: rgba(63, 169, 245, 0.15);
+}
+
+[data-theme="dark"] {
+    --primary-color: #E0E2DB;
+    --secondary-color: #FFD700;
+    --accent-color: #58A6FF;
+    --background-color: #121212;
+    --text-color: #FAFAFA;
+    --card-bg-color: #1E1E1E;
+    --card-shadow: 0 6px 20px rgba(255, 255, 255, 0.07);
+    --footer-icon-inactive: #777;
+    --bubble-color: rgba(88, 166, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--background-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid var(--accent-color);
+    border-top-color: var(--secondary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

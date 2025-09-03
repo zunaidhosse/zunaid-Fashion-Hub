@@ -1,0 +1,22 @@
+{
+  "name": "Men's Style Gallery",
+  "short_name": "Style Gallery",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FAFAFA",
+  "theme_color": "#0D1B2A",
+  "description": "A professional gallery of men's fashion photography.",
+  "icons": [
+    {
+      "src": "icon-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}
+
